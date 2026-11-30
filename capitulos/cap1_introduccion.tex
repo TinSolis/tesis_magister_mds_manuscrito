@@ -1,21 +1,227 @@
 \chapter{Introducción}
 \label{cap:introduccion}
 
+% La introducción responde a ¿qué? y ¿por qué?: contexto, problema, pregunta,
+% objetivos, alcances, método a grandes rasgos y estructura. No repite el marco
+% teórico.
+
+Esta tesis analiza el discurso político de la XV legislatura de la Asamblea
+Nacional francesa (2017--2022) en varias dimensiones a la vez y lo contrasta con
+las votaciones nominales de sus diputados. Para ello, a cada argumento que un
+partido o un diputado expresa en su programa electoral, en el hemiciclo o en
+Twitter se le asigna su tema, su postura y los valores que invoca; es decir, de
+qué habla, si está a favor o en contra de lo que discute y en nombre de qué lo
+hace. Si el material audiovisual del Institut national de l'audiovisuel (INA) se
+entrega a tiempo, a esas dimensiones se suma la emoción con que se expresa el
+discurso. Sobre esa representación se estudia, finalmente, cómo se relaciona lo
+que los partidos dicen con lo que votan.
+
+El aporte central es de ciencia de datos. Para casi todas estas dimensiones
+existen modelos publicados; sin embargo, fueron entrenados mayoritariamente en
+inglés y en dominios distintos del parlamentario. No se sabe, por tanto, si
+mantienen su desempeño sobre discurso político en francés, ni si rinden igual en
+un programa, en una intervención en sesión o en un tuit. De ahí que la tesis tenga
+dos focos: determinar qué modelos existentes pueden usarse sobre estos datos,
+cuáles no y por qué, y usar las mediciones confiables para estudiar el discurso y
+el voto de los partidos. Esa evaluación se diseña, además, sin anotación manual
+propia, apoyándose en conjuntos ya anotados por otros investigadores y en
+referencias que el propio caso ofrece.
+
+El trabajo es un proyecto propio, desarrollado junto al profesor guía, y se vincula
+con el proyecto \emph{PAROLES ET ACTES: Cross-Modal Analysis of Political Rhetoric
+and Parliamentary Voting Using Audiovisual Archives}, seleccionado por INA le lab
+para el período 2026--2027 y dirigido por el profesor guía \cite{inalelab2026}. Ese
+proyecto es el que dará acceso a los archivos audiovisuales del INA.
+
 \section{Contexto y motivación}
 \label{sec:contexto}
 
-\section{Problema}
+En las democracias representativas, los partidos políticos comunican sus
+posiciones por múltiples canales: las fijan en sus programas electorales, las
+defienden en el debate parlamentario, las difunden en redes sociales y las repiten
+en televisión y radio. Al mismo tiempo, sus representantes toman decisiones
+observables cuando votan leyes y enmiendas. Estudiar qué dicen los partidos, cómo
+votan y si ambas cosas coinciden es relevante para comprender su comportamiento y
+para evaluar la coherencia de la representación política, tanto por razones de
+transparencia como de rendición de cuentas. Se trata, además, de un objeto clásico
+de la ciencia política que hoy puede abordarse a gran escala gracias a los datos
+parlamentarios abiertos y a los avances en procesamiento de lenguaje natural.
+
+Conocer el tema del que habla un partido, sin embargo, no basta para entender su
+discurso. Dos partidos pueden referirse a la seguridad y, aun así, sostener
+posturas opuestas sobre una misma ley, o bien justificar la misma postura apelando
+a valores distintos, como la protección de los ciudadanos o el respeto de las
+libertades públicas. La psicología política ha mostrado que la izquierda y la
+derecha se apoyan en fundamentos morales distintos \cite{graham2009liberals}, y
+estudios recientes indican que los partidos usan el lenguaje moral de forma
+estratégica, sobre todo para atacar a sus adversarios \cite{simonsen2025moralize}.
+Un análisis que se limite al tema pierde, en consecuencia, buena parte de lo que
+distingue a un actor político de otro.
+
+La XV legislatura de la Asamblea Nacional francesa ofrece un caso especialmente
+adecuado para este estudio. Corresponde a la recomposición del sistema de partidos
+que siguió a la elección presidencial de 2017 y reúne una amplia gama de familias
+políticas, desde la izquierda radical hasta la extrema derecha. Dispone, además, de
+datos abiertos de gran detalle sobre programas, intervenciones en sesión, actividad
+en redes y votaciones nominales. Esa riqueza permite observar a un mismo conjunto
+de diputados a través de varios canales y a lo largo de una legislatura completa.
+
+\section{Descripción del problema}
 \label{sec:problema}
+
+Desde la ciencia de datos, este problema presenta tres desafíos. El primero es de
+\textbf{integración}. Las fuentes son heterogéneas en formato, en unidad de análisis
+y en modalidad (texto, audio y video), y deben vincularse a una misma identidad de
+diputado y de partido. A ello se suma que la noción de partido se sitúa en niveles
+distintos según la fuente: el programa electoral corresponde al partido como
+organización, mientras que los tuits y las intervenciones se atribuyen a diputados
+individuales. Sin una capa de identidad que reconcilie esos niveles, las fuentes
+quedan como conjuntos de textos inconexos que no pueden compararse.
+
+El segundo desafío es de \textbf{extracción de información}. No basta con saber de
+qué tema habla un actor; es necesario identificar qué argumentos plantea, qué
+postura adopta y qué valores invoca. La literatura ofrece modelos para cada una de
+estas tareas. Para el tema, el \emph{Manifesto Project} (MARPOR) define una
+taxonomía de 56 categorías en siete dominios \cite{marpor2021handbook}, sobre la que
+se entrenó el modelo multilingüe ManifestoBERTa \cite{manifestoberta2024}. Existen,
+asimismo, modelos de minería de argumentos \cite{lawrence2019argument} y de
+detección de postura \cite{kucuk2020stance}. Para los valores hay dos marcos
+teóricos de referencia: la teoría de valores humanos básicos de Schwartz
+\cite{schwartz2012refining}, sobre la que se formuló la tarea de identificar los
+valores detrás de un argumento \cite{kiesel2022values}, y la \emph{Moral
+Foundations Theory} (MFT), que describe fundamentos morales como el cuidado, la
+justicia, la lealtad, la autoridad y la pureza \cite{graham2013mft} y cuenta con
+corpus anotados en inglés \cite{trager2026mfrc}. Lo que falta es aplicar estos
+modelos de forma conjunta sobre una misma unidad de discurso, de modo que sus
+resultados puedan combinarse.
+
+El tercer desafío es de \textbf{validez de la medición}. El análisis computacional de
+textos políticos permite medir posiciones a gran escala, pero sus resultados deben
+validarse en cada aplicación antes de interpretarse \cite{grimmer2013text}. Esa
+validación es aquí especialmente necesaria, porque casi todos los modelos
+disponibles se entrenaron con datos en inglés y de dominios distintos del político.
+Una búsqueda por palabras clave en la ACL Anthology, el repositorio de las
+principales conferencias de procesamiento de lenguaje natural, lo confirma: de los
+108 trabajos sobre detección de valores humanos y los 67 sobre fundamentos morales
+que arrojó para el período 2019--2026, ninguno menciona el francés en su título o
+resumen. Tampoco se sabe si un
+mismo modelo rinde igual en un programa, que es un texto cuidado y estructurado, que
+en un tuit, que es breve y dependiente del contexto.
+
+Construir conjuntos de evaluación propios para cada tarea y cada fuente excede, por
+otra parte, los recursos de este trabajo. La validación debe apoyarse, entonces, en
+lo que ya existe: conjuntos anotados por otros investigadores, algunos de ellos en
+francés, y referencias internas del caso. Entre estas últimas están la codificación
+humana de los programas electorales, las posiciones de los partidos según la
+encuesta de expertos \emph{Chapel Hill Expert Survey} (CHES) \cite{jolly2022ches} y
+el voto nominal, que indica de forma directa si un diputado apoyó o rechazó una ley.
+
+De estos desafíos se desprende la pregunta de investigación, que tiene dos partes.
+La primera es metodológica: \emph{¿qué modelos existentes permiten medir el tema,
+los argumentos, la postura y los valores del discurso político francés, y en qué
+fuentes dejan de funcionar?} La segunda es sustantiva y depende de la primera:
+\emph{con las mediciones que resulten confiables, ¿cómo se combinan esas dimensiones
+en el discurso de cada partido según el canal y cómo se relacionan con lo que sus
+diputados votan?}
 
 \section{Objetivos}
 \label{sec:objetivos}
 
 \subsection{Objetivo general}
+\label{sec:objetivo-general}
+
+Desarrollar y evaluar una metodología de ciencia de datos que determine qué modelos
+existentes pueden aplicarse a las fuentes textuales y audiovisuales del discurso
+político francés para extraer sus temas, argumentos, posturas, valores y emociones,
+evaluándolos con recursos anotados existentes y con referencias del propio caso, y
+usar esas mediciones para estudiar el discurso y el comportamiento de voto de
+partidos y diputados en la XV legislatura de la Asamblea Nacional, así como la
+correspondencia entre ambos.
 
 \subsection{Objetivos específicos}
+\label{sec:objetivos-especificos}
+
+\begin{enumerate}
+  \item Construir una base de datos integrada y reproducible que reúna las fuentes
+  textuales, el voto nominal y el material audiovisual, enlazados a una identidad
+  común de diputado y partido.
+  \item Clasificar temáticamente cada fuente según la taxonomía MARPOR y validar la
+  clasificación contra la codificación humana y contra una referencia de expertos.
+  \item Extraer los argumentos del discurso e identificar su postura, evaluando
+  modelos existentes sobre conjuntos anotados en francés y validando la postura con
+  el voto nominal de cada diputado.
+  \item Identificar los valores que expresan los argumentos, según la teoría de
+  valores de Schwartz y la MFT, evaluando por
+  fuente cómo se adaptan los modelos existentes a partir de conjuntos anotados y de
+  su convergencia con referencias del caso.
+  \item Estudiar el discurso y el voto de los partidos, primero por separado y luego
+  en conjunto: qué temas, posturas y valores expresan según el canal y, si el
+  material del INA lo permite, qué emociones, para identificar dónde su discurso y
+  su voto coinciden y dónde se separan.
+\end{enumerate}
+
+La Tabla~\ref{tab:objetivos} vincula cada objetivo específico con su método y con
+su estado al cierre de este avance.
+
+\begin{table}[H]
+\centering
+\caption{Objetivos específicos, método previsto y estado al cierre de este avance.}
+\label{tab:objetivos}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}c >{\raggedright\arraybackslash}p{3.2cm} Y >{\raggedright\arraybackslash}p{3.2cm}@{}}
+\toprule
+\textbf{N.\textsuperscript{o}} & \textbf{Objetivo} & \textbf{Método} & \textbf{Estado} \\
+\midrule
+1 & Base de datos integrada & Recolección desde datos abiertos, enlace mediante una cohorte única de diputados y \emph{pipeline} reproducible & Terminado (texto y voto); INA pendiente \\
+2 & Clasificación temática & ManifestoBERTa sobre MARPOR; validación contra el código humano y contra CHES & En curso \\
+3 & Argumentos y postura & Modelos multilingües evaluados en FrenchPolArg \cite{graiff2026frenchpolarg}, CoFE \cite{barriere2022cofe} y X-Stance \cite{vamvas2020xstance}; validación con el voto nominal & Pendiente \\
+4 & Valores & Schwartz evaluado en ValueEval'24 \cite{valueeval24}, en su parte en francés; MFT validada por convergencia con Schwartz, MARPOR y CHES & Pendiente \\
+5 & Discurso y voto & Perfiles por partido, canal y tema; contraste con el voto; emociones si llega el material del INA & Pendiente \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \section{Alcances}
 \label{sec:alcances}
 
-\section{Estructura del documento}
+El estudio abarca la XV legislatura de la Asamblea Nacional francesa (2017--2022) y
+se realiza en francés, la lengua original de todas las fuentes. El análisis se
+sitúa principalmente a nivel de partido, aunque las fuentes permiten descender al
+diputado cuando el volumen de texto lo justifica. Las siglas de grupo se consolidan
+en familias políticas, y la extrema derecha, cuyos diputados figuran como no
+inscritos por no haber formado grupo propio, se trata como una familia analítica
+separada de ese residuo heterogéneo. Como unidad del argumento se adopta la
+oración, siguiendo la formulación más reciente de la detección de valores
+\cite{kiesel2024touche}, lo que evita depender de una reconstrucción completa de la
+estructura argumentativa. La tesis, por último, no entrena modelos desde cero:
+evalúa y, cuando sea necesario, ajusta modelos existentes.
+
+El trabajo tiene, además, límites deliberados. La evidencia proviene de un único
+caso, por lo que sus regularidades se describen para ese contexto y su validez en
+otras legislaturas o países no puede darse por supuesta. Los análisis son
+descriptivos y no causales: caracterizan cómo se combinan las dimensiones del
+discurso y cómo se alinean con el voto, sin afirmar que el discurso determine el
+voto. Finalmente, la incorporación del material audiovisual depende de la fecha y
+de las características de la entrega del INA, por lo que se plantea como una
+extensión condicionada a esos datos.
+
+\section{Método y estructura del documento}
 \label{sec:estructura}
+
+En cuanto al método, y a grandes rasgos, el trabajo se organiza en cuatro etapas.
+Primero, se integran las fuentes bajo una cohorte común de diputados y se
+normalizan a unidades comparables. Segundo, para cada dimensión del discurso se
+seleccionan modelos existentes, identificados mediante una revisión de la
+literatura en la ACL Anthology, y se aplican sobre la oración como unidad común.
+Tercero, cada modelo se evalúa sobre los conjuntos anotados disponibles y se valida
+sobre los datos propios con las referencias internas del caso, comparando su
+desempeño entre fuentes. Por último, con las mediciones que resulten confiables, se
+estudian el discurso y el voto de los partidos, primero por separado y luego en
+conjunto.
+
+Este documento corresponde al avance del manuscrito. El
+capítulo~\ref{cap:marco-teorico} revisa los conceptos y la literatura sobre los que
+se apoya la tesis, y el capítulo~\ref{cap:datos} describe las fuentes de datos y la
+construcción de los corpus.
