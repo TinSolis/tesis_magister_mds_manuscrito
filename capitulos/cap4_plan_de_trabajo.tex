@@ -1,0 +1,67 @@
+\chapter{Plan de trabajo}
+\label{cap:plan}
+
+Este capítulo presenta el cronograma tentativo para completar la tesis y los
+principales riesgos que podrían retrasarla, junto con la forma de mitigarlos. El
+plan se organiza según los objetivos específicos de la
+sección~\ref{sec:objetivos-especificos} y considera que la integración de las
+fuentes textuales y del voto ya está terminada.
+
+\section{Etapas y cronograma}
+\label{sec:cronograma}
+
+La Tabla~\ref{tab:cronograma} resume las etapas entre diciembre de 2026 y julio de
+2027. Las actividades que dependen del material del INA se ajustarán a la fecha de
+su entrega, y las que no dependen de él pueden avanzar en paralelo.
+
+\begin{table}[H]
+\centering
+\caption{Cronograma tentativo por etapa. Cada marca indica un mes de trabajo; OE
+corresponde al objetivo específico asociado.}
+\label{tab:cronograma}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}Y c c c c c c c c@{}}
+\toprule
+\textbf{Etapa} & \textbf{Dic} & \textbf{Ene} & \textbf{Feb} & \textbf{Mar} & \textbf{Abr} & \textbf{May} & \textbf{Jun} & \textbf{Jul} \\
+\midrule
+Revisión de literatura y selección de modelos & $\bullet$ & $\bullet$ & & & & & & \\
+Incorporación del material del INA (OE1) & $\bullet$ & $\bullet$ & $\bullet$ & & & & & \\
+Clasificación temática y validación (OE2) & $\bullet$ & $\bullet$ & & & & & & \\
+Argumentos, postura y valores en el texto (OE3) & & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & & & \\
+Emociones en el material audiovisual (OE3) & & & $\bullet$ & $\bullet$ & $\bullet$ & & & \\
+Análisis del discurso y del voto (OE4) & & & & $\bullet$ & $\bullet$ & $\bullet$ & & \\
+Correspondencia entre discurso y voto (OE5) & & & & & $\bullet$ & $\bullet$ & $\bullet$ & \\
+Escritura de metodología y evaluación & & & & $\bullet$ & $\bullet$ & $\bullet$ & & \\
+Escritura de resultados y conclusiones & & & & & & & $\bullet$ & $\bullet$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Riesgos y mitigación}
+\label{sec:riesgos}
+
+La Tabla~\ref{tab:riesgos} reúne los riesgos identificados. Ninguno compromete el
+núcleo de la tesis, porque el análisis del texto y del voto se apoya en datos que ya
+están recolectados y en modelos disponibles públicamente.
+
+\begin{table}[H]
+\centering
+\caption{Riesgos identificados y su mitigación.}
+\label{tab:riesgos}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}Y Y@{}}
+\toprule
+\textbf{Riesgo} & \textbf{Mitigación} \\
+\midrule
+Retraso en la entrega del material del INA o características que no permitan aplicar los modelos & El análisis audiovisual se plantea condicionado a los datos; sus transcripciones pueden incorporarse como un canal más de texto \\
+Acceso restringido al conjunto ValueEval'24, que se entrega previa solicitud & Solicitar el acceso al inicio de la etapa; mientras tanto, avanzar con las evidencias de validación que no dependen de él \\
+Recursos de cómputo para modelos grandes, como el detector de valores de unos 4.000 millones de parámetros & Usar unidades de procesamiento gráfico disponibles en la universidad o en servicios en la nube, o variantes más pequeñas del modelo \\
+Cobertura temporal de Twitter, que excede la legislatura & Acotar el corpus al período 2017-2022 y evaluar el archivo de tuits del INA como complemento \\
+Bajo desempeño de los modelos en fuentes difíciles, como Twitter & Reportarlo como resultado de la evaluación y apoyar el análisis en las fuentes y niveles de agregación donde las mediciones sean fiables \\
+\bottomrule
+\end{tabularx}
+\end{table}

@@ -37,7 +37,31 @@
 \maketitle
 
 \begin{resumen}
-% Se redacta al final (máximo una página).
+Los partidos políticos comunican sus posiciones por múltiples canales: las escriben
+en sus programas electorales, las defienden en el hemiciclo y las difunden en redes
+sociales y medios audiovisuales. Al mismo tiempo, sus representantes votan leyes y
+enmiendas. Estudiar qué dicen, cómo votan y si ambas cosas coinciden exige integrar
+fuentes muy distintas y medir sobre ellas algo más que el tema: qué postura adoptan
+y en nombre de qué valores. Esta tesis aborda ese problema tomando como caso la XV
+legislatura de la Asamblea Nacional francesa \mbox{(2017-2022)}.
+
+La propuesta es una metodología de ciencia de datos que integra, bajo una cohorte
+común de 668 diputados, los programas electorales de 2017, unos 244.000 tuits,
+cerca de 950.000 intervenciones en el hemiciclo y las votaciones nominales de leyes
+y enmiendas, junto con material audiovisual del Institut national de l'audiovisuel
+cuando se entregue. Sobre esa base, el discurso se caracteriza en varias
+dimensiones: el tema, según la taxonomía MARPOR y el modelo ManifestoBERTa; los
+argumentos y su postura; y los valores, según la teoría de Schwartz y la
+\emph{Moral Foundations Theory}. Como los modelos disponibles fueron entrenados
+mayoritariamente fuera del discurso político en francés, su fiabilidad se evalúa en
+cada fuente con conjuntos anotados por otros investigadores y con referencias del
+propio caso, como la codificación humana de los programas, la encuesta de expertos
+CHES y el voto nominal. Con las mediciones fiables se estudian el discurso y el
+voto de los partidos, primero por separado y luego en conjunto.
+
+Este avance presenta la motivación, el problema y los objetivos de la tesis, el
+marco teórico y la revisión de la literatura, las fuentes de datos ya recolectadas
+e integradas, y el plan para completar el trabajo.
 \end{resumen}
 
 % \begin{thanks}
@@ -45,7 +69,6 @@
 
 \tableofcontents
 \listoftables
-\listoffigures
 
 % Última página preliminar, antes de la introducción (requisito Biblioteca).
 \chapter*{Declaración de uso de inteligencia artificial}
@@ -56,10 +79,7 @@
 \input{capitulos/cap1_introduccion.tex}
 \input{capitulos/cap2_marco_teorico.tex}
 \input{capitulos/cap3_datos.tex}
-\input{capitulos/cap4_metodologia.tex}
-\input{capitulos/cap5_resultados_preliminares.tex}
-\input{capitulos/cap6_plan_de_trabajo.tex}
-\input{capitulos/cap7_conclusiones.tex}
+\input{capitulos/cap4_plan_de_trabajo.tex}
 
 \bibliographystyle{plain}
 \bibliography{bibliografia}

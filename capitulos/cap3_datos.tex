@@ -1,23 +1,169 @@
-\chapter{Datos}
+\chapter{Materiales y métodos}
 \label{cap:datos}
 
-\section{Cohorte de diputados de la XV legislatura}
+% Responde a ¿qué materiales? y ¿qué procedimientos?: en este avance, las fuentes
+% de datos y la construcción de los corpus.
+
+Este capítulo describe los materiales de la tesis: las fuentes de datos, cómo se
+construyen los corpus a partir de ellas y cómo se enlazan entre sí. El material
+proviene de la XV legislatura de la Asamblea Nacional francesa
+\mbox{(2017-2022)} y se organiza en torno a una \textbf{cohorte única de
+diputados} con un identificador estable, que permite seguir a un mismo actor a
+través de todas las fuentes. Los modelos con que se medirá cada dimensión del
+discurso, y la forma de evaluarlos, se presentaron en el
+capítulo~\ref{cap:marco-teorico} (sección~\ref{sec:evaluacion-modelos}).
+
+\section{Fuentes de datos y construcción de los corpus}
+\label{sec:fuentes}
+
+El material proviene de las instancias en que los diputados y sus partidos producen
+discurso o expresan posiciones. Tres fuentes recogen el \emph{discurso}: los
+programas electorales, las publicaciones en Twitter y las intervenciones en el
+hemiciclo, a las que se sumará el material audiovisual del INA. Las votaciones de
+leyes y de enmiendas recogen, en cambio, el \emph{voto}. Cada fuente aporta una
+unidad de análisis propia, por lo que su integración exige normalizar formatos
+heterogéneos (JSON, XML, TSV, NDJSON y API) y anclarlos a la misma cohorte. La
+Tabla~\ref{tab:corpus} resume el tamaño de cada corpus tras los filtros de calidad.
+
+\begin{table}[H]
+\centering
+\caption{Fuentes de la tesis, unidad de análisis y tamaño analizable tras los
+filtros de calidad.}
+\label{tab:corpus}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}l l r Y@{}}
+\toprule
+\textbf{Fuente} & \textbf{Unidad} & \textbf{Tamaño} & \textbf{Rol} \\
+\midrule
+Programas electorales & cuasi-frase & 3.801 & Discurso de campaña, con código temático humano \\
+Twitter & tuit & 222.644 & Discurso en redes \\
+Hemiciclo & intervención & 338.192 & Discurso en sesión \\
+Leyes & párrafo de ley & 23.267 & Voto sobre el texto completo \\
+Enmiendas & enmienda & 2.575 & Voto sobre cambios puntuales \\
+Material audiovisual (INA) & por definir & pendiente & Discurso en medios, a la espera de la entrega \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Cohorte de diputados de la XV legislatura}
 \label{sec:cohorte}
 
-\section{Programas electorales}
+Todas las fuentes remiten, en última instancia, a personas concretas, y sin una
+identidad común quedarían como corpus inconexos. La cohorte se construye a partir
+de la identidad parlamentaria de los datos abiertos de la Asamblea Nacional
+\cite{an_opendata_xv} y de las cuentas de Twitter del proyecto
+\emph{twitter-parlementaires} de Regards Citoyens \cite{regardscitoyens_twitter}.
+Cada diputado recibe un identificador estable, que reaparece en los votos nominales
+y en las intervenciones. La cohorte reúne a los \textbf{668} diputados cuyo mandato
+solapa la legislatura, incluidos los reemplazos, de los cuales \textbf{587}
+($87{,}9$\,\%) tienen una cuenta de Twitter identificada. Abarca 18 grupos
+parlamentarios de tamaño muy desigual, encabezados por LAREM, con cerca de 317
+diputados, y LR, con 117, de modo que en los grupos pequeños las estimaciones
+descansan en pocas voces.
+
+\subsection{Programas electorales}
 \label{sec:manifiestos}
 
-\section{Publicaciones en Twitter}
+Los programas representan el discurso de campaña de las elecciones legislativas de
+2017. Se obtienen del \emph{Manifesto Project}, edición \texttt{MPDS2025a}
+\cite{marpor_mpds2025a}, que entrega los textos segmentados en cuasi-frases y
+codificados manualmente con una categoría MARPOR. El corpus reúne \textbf{3.801}
+cuasi-frases de 10 partidos y es el único con una codificación temática humana, lo
+que lo convierte en la base de la validación. Su enlace con la cohorte es
+indirecto, mediante la correspondencia entre el grupo del diputado y su partido, y
+cubre a 628 de los 668 diputados ($94{,}0$\,\%). Los programas del PCF y del PS
+son muy breves (39 y 79 cuasi-frases), y los de LR y UDI son idénticos, porque el
+\emph{Manifesto Project} asignó el mismo documento a ambos partidos.
+
+\subsection{Publicaciones en Twitter}
 \label{sec:twitter}
 
-\section{Intervenciones en el hemiciclo}
+Twitter es el canal de comunicación pública en redes de los diputados. Los tuits no
+se recolectan con la API oficial, sino capturando el tráfico que recibe el
+navegador al recorrer cada perfil con la extensión Zeeschuimer
+\cite{peeters2022zeeschuimer}. Se capturaron 533 de las 587 cuentas identificadas,
+con \textbf{244.244} publicaciones atribuidas a diputados de la cohorte; tras
+limpiar el texto y conservar los tuits de al menos diez palabras, el corpus
+analizable reúne 222.644. Dos limitaciones deben hacerse explícitas. Como la
+captura recorre cada perfil desde lo más reciente hacia atrás, las fechas abarcan
+de diciembre de 2011 a marzo de 2026 y exceden la legislatura, por lo que el corpus
+deberá acotarse al período de estudio. Además, hay 74.659 filas repetidas por
+capturar una misma cuenta en varias sesiones.
+
+\subsection{Intervenciones en el hemiciclo}
 \label{sec:hemiciclo}
 
-\section{Leyes, enmiendas y votaciones nominales}
+Las intervenciones recogen el debate en sesión registrado en el acta íntegra de la
+Asamblea, a partir de la exportación de Regards Citoyens en NosDéputés.fr
+\cite{regardscitoyens_nosdeputes}. La unidad es la \emph{intervención}, es decir,
+un turno de palabra. De las \textbf{949.718} intervenciones de la legislatura,
+661.690 se atribuyen a 646 diputados de la cohorte; el resto corresponde sobre todo
+a ministros y a la presidencia de la sesión. Tras retener las atribuidas, con al
+menos diez palabras y sin fórmulas procedimentales, quedan \textbf{338.192}. Esta
+fuente no identifica la ley discutida, de modo que el vínculo entre una
+intervención y una ley debe aproximarse por la sección del acta y la fecha.
+
+\subsection{Leyes, enmiendas y votaciones nominales}
 \label{sec:votos}
 
-\section{Material audiovisual del INA}
+Las votaciones nominales (\emph{scrutins}) provienen de los datos abiertos de la
+Asamblea \cite{an_opendata_xv}, que registran la posición de cada diputado: a
+favor, en contra o abstención. En las leyes se identifican \textbf{373} votaciones
+de adopción, de 212 expedientes, cuyo texto promulgado se recupera de Légifrance
+mediante su API \cite{legifrance_piste}; al retener las 335 votaciones con texto de
+confianza alta, se obtienen 23.267 párrafos. En las enmiendas, la fuente de grano
+más fino, se identifican \textbf{3.126} votaciones con \textbf{297.574} votos
+individuales, de las que 2.575 entran al análisis. El texto de cada enmienda
+incluye, además del cambio propuesto, la justificación de su autor, de modo que
+ofrece a la vez un argumento y el voto de toda la Asamblea sobre él.
+
+Entre el discurso y el voto hay, además, un punto de contacto directo: las
+explicaciones de voto (\emph{explications de vote}), las intervenciones en que los
+oradores, por lo general uno por grupo, exponen el sentido de su voto antes de
+votar. Del acta se extrajeron 3.862 explicaciones sustantivas de diputados de la
+cohorte y, en los días con una sola votación de adopción de ley, 1.962 de ellas
+tienen registrado el voto de su orador. Ese subconjunto permitirá validar con el
+voto la postura detectada en el discurso, con una salvedad: en el $95{,}6$\,\% de
+esos casos el orador vota igual que la mayoría de su grupo.
+
+Un ejemplo muestra el valor de este corpus para un análisis multidimensional. En la
+prórroga del estado de emergencia de julio de 2017, un diputado de LR votó a favor
+apelando a la fuerza del Estado de derecho, mientras que uno de La France insoumise
+votó en contra con un argumento que invocaba el mismo valor: \emph{``c'est
+précisément parce que nous sommes favorables à un État fort que nous nous sommes
+interrogés sur les moyens attribués aux forces de police''} (``es precisamente
+porque estamos a favor de un Estado fuerte que nos hemos preguntado por los medios
+asignados a las fuerzas policiales''). Ambos discursos comparten el tema y apelan a
+un mismo valor; lo que los distingue es la postura.
+
+\subsection{Material audiovisual del INA}
 \label{sec:ina}
+
+El material audiovisual proviene del Institut national de l'audiovisuel (INA),
+mediante el proyecto PAROLES ET ACTES \cite{inalelab2026}. Según la convocatoria
+del programa, los datos disponibles incluyen transcripciones automáticas de
+noticieros de televisión y radio desde 2011, herramientas de análisis de rostro y
+de voz y un archivo de tuits de 2014 a 2023 \cite{inalelab_convocatoria}, que podría
+además complementar la captura propia de Twitter. La entrega está prevista para
+fines de 2026. Como su contenido exacto se conocerá al recibirla, el primer paso
+será caracterizar el material según el tipo de programa, la calidad del audio y del
+video, la cantidad de hablantes y la presencia de diputados de la cohorte.
 
 \section{Integración de las fuentes}
 \label{sec:integracion}
+
+La integración se ancla en el identificador estable de la cohorte, que reaparece en
+los votos nominales de leyes y enmiendas, de modo que el cruce entre un voto y el
+diputado que lo emitió es determinístico. Los demás enlaces son aproximados: los
+tuits se enlazan por el nombre de usuario, las intervenciones por el nombre del
+orador normalizado, los programas por la correspondencia entre grupo y partido, y
+las votaciones con sus textos por coincidencia de títulos, graduada por niveles de
+confianza. Las siglas de grupo se consolidan en familias políticas. Los diputados
+del Front National, que figuran como no inscritos por no haber formado grupo
+propio, se reagrupan en una familia analítica de once diputados, separada del
+residuo heterogéneo de no inscritos. Las brechas de cobertura, como las cuentas sin
+captura o las intervenciones no atribuidas, quedan documentadas, y el conjunto se
+implementa como un \emph{pipeline} modular y reproducible en el que cada etapa
+consume los resultados de la anterior.
