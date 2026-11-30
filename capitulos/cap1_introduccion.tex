@@ -5,31 +5,30 @@
 % alcances, método (a grandes rasgos) y estructura. No repite el marco teórico ni
 % adelanta resultados.
 
-Esta tesis construye un sistema reproducible que integra, bajo una cohorte común de
-diputados, las arenas del discurso político de la XV legislatura de la Asamblea
-Nacional francesa (2017-2022) y las votaciones nominales de leyes y enmiendas.
-Esas arenas son los programas electorales, las intervenciones en el hemiciclo, las
-publicaciones en Twitter y el material audiovisual. Sobre ellas, el sistema analiza
-el discurso en varias dimensiones a la vez: de qué habla, qué postura adopta y en
-nombre de qué valores lo hace. El fin es contrastar de forma comparable lo que los partidos \emph{dicen}
-en su discurso con lo que sus representantes \emph{votan} en el Parlamento. El
-aporte central es de ciencia de datos: hacer comparable material que, en su forma
-bruta, no lo es, medir sobre él dimensiones que van más allá del tema y validar que
-cada medición capta señal política interpretable en cada fuente.
+Esta tesis desarrolla una metodología de ciencia de datos para analizar el discurso
+político y las votaciones parlamentarias de la XV legislatura de la Asamblea
+Nacional francesa \mbox{(2017-2022)}. Para ello integra, bajo una cohorte común de
+diputados, las arenas en que los partidos expresan sus posiciones: los programas
+electorales, las intervenciones en el hemiciclo, las publicaciones en Twitter y el
+material audiovisual, junto con las votaciones nominales de leyes y enmiendas.
+Sobre esa base, el discurso se analiza en varias dimensiones a la vez: de qué habla,
+qué postura adopta y en nombre de qué valores lo hace. El fin es estudiar cómo varía
+ese discurso entre partidos y canales, cómo se estructura el voto y en qué medida lo
+que los partidos \emph{dicen} se corresponde con lo que sus representantes
+\emph{votan}.
 
-El trabajo hace dos contribuciones y la principal es de ciencia de datos. La
-primera, de \textbf{ingeniería y modelamiento}, es el diseño de un sistema que
-vuelve comparable y medible material que en bruto no lo es: recolección de las
-fuentes desde datos abiertos y plataformas en formatos dispares, resolución de
-entidades para anclarlas a una cohorte única de diputados sin clave compartida,
-normalización de unidades heterogéneas a una unidad común de análisis,
-transferencia de dominio de modelos multilingües ya publicados para el tema, la
-postura y los valores a corpus fuera de su entrenamiento, junto a una capa de
-evaluación que cuantifica, fuente por fuente y sin anotación manual propia, cuándo
-esos modelos son fiables, y un \emph{pipeline} modular y reproducible que encadena
-adquisición, extracción, validación y análisis. La segunda, \textbf{analítica} y
-apoyada en ese instrumento, es un marco multidimensional que caracteriza el
-discurso de cada partido según el canal y lo contrasta con su voto.
+El trabajo hace dos contribuciones. La primera es metodológica y responde a un
+problema de datos: llevar fuentes heterogéneas desde su recolección hasta
+mediciones cuya fiabilidad se conoce. Comprende la construcción de una base de datos
+integrada a partir de datos abiertos y de plataformas en formatos dispares, con
+resolución de entidades para anclar todas las fuentes a una misma identidad de
+diputado y partido. Comprende, además, la aplicación de modelos de lenguaje
+multilingües ya publicados para medir el tema, la postura y los valores en corpus
+fuera de su entrenamiento, junto a una evaluación que cuantifica, fuente por fuente,
+qué modelos son fiables y dónde se degradan. Todo ello se encadena en un
+\emph{pipeline} reproducible. La segunda contribución, analítica y apoyada en esas
+mediciones, es un estudio a gran escala del comportamiento de los partidos que
+vincula la ciencia de datos con preguntas propias de la ciencia política.
 
 \section{Contexto y motivación}
 \label{sec:contexto}
@@ -61,15 +60,16 @@ necesario evaluar en qué fuentes funcionan y en cuáles no.
 
 Esta tesis aborda el problema desde la ciencia de datos aplicada a la ciencia
 política y toma como caso la XV legislatura de la Asamblea Nacional francesa
-(2017-2022). Se enmarca, además, en el proyecto PAROLES ET ACTES (INA le lab
-2026-2027) \cite{inalelab2026}, que dará acceso a archivos audiovisuales del
-Institut national de l'audiovisuel (INA). El período ofrece un escenario rico, con una amplia gama de
-familias políticas y con datos públicos sobre programas, actividad en redes,
-intervenciones en el hemiciclo y votaciones nominales, lo que permite observar a un
-mismo conjunto de diputados a través de varias arenas y a lo largo de una
-legislatura completa. El trabajo no busca emitir un juicio sobre qué partido es más
-coherente, sino diseñar y validar un instrumento que mida, de forma comparable y
-reproducible, la relación entre lo que los partidos dicen y lo que votan.
+\mbox{(2017-2022)}. Se enmarca, además, en el proyecto PAROLES ET ACTES (INA le lab
+\mbox{2026-2027}) \cite{inalelab2026}, que dará acceso a archivos audiovisuales del
+Institut national de l'audiovisuel (INA). El período ofrece un escenario rico, con
+una amplia gama de familias políticas y con datos públicos sobre programas,
+actividad en redes, intervenciones en el hemiciclo y votaciones nominales, lo que
+permite observar a un mismo conjunto de diputados a través de varias arenas y a lo
+largo de una legislatura completa. El trabajo no busca emitir un juicio sobre qué
+partido es más coherente, sino medir de forma comparable y reproducible cómo se
+expresan los partidos en sus distintos canales, cómo votan y cómo se relacionan
+ambas cosas.
 
 \section{Descripción del problema}
 \label{sec:problema}
@@ -102,19 +102,20 @@ detección de valores humanos y los 67 sobre fundamentos morales publicados entr
 modelo puede rendir bien en un programa, que es un texto cuidado y estructurado, y
 mal en un tuit, que es breve y dependiente del contexto.
 
-Construir conjuntos de evaluación propios para cada tarea y cada fuente excede, sin
-embargo, los recursos de este trabajo. Por tanto, la validación se apoya en
-conjuntos ya anotados por otros investigadores, algunos de ellos en francés, y en
-referencias internas del caso. Entre estas últimas se cuentan la codificación humana
-de los programas, las posiciones de los partidos según el panel de expertos del
-\emph{Chapel Hill Expert Survey} (CHES) \cite{jolly2022ches} y el propio voto
-nominal, que indica de forma directa si un diputado apoyó o rechazó una ley.
+Para enfrentar esa exigencia, la validación combina dos tipos de evidencia. El
+primero son los conjuntos ya anotados por otros investigadores para cada tarea,
+algunos de ellos en francés. El segundo son referencias internas del caso, como la
+codificación humana de los programas, las posiciones de los partidos según el panel
+de expertos del \emph{Chapel Hill Expert Survey} (CHES) \cite{jolly2022ches} y el
+propio voto nominal, que indica de forma directa si un diputado apoyó o rechazó una
+ley.
 
 Sobre esa base es posible formular la pregunta central que articula el trabajo,
 que tiene una parte metodológica y otra sustantiva: ¿qué modelos existentes
 permiten medir de forma fiable el tema, la postura y los valores del discurso
-político francés en cada fuente y, con esas mediciones, cómo se relaciona lo que
-cada partido dice en sus distintos canales con lo que sus representantes votan?
+político francés en cada fuente y, con esas mediciones, cómo varía el discurso de
+los partidos entre canales, cómo se estructura su voto y en qué medida lo que dicen
+se corresponde con lo que votan?
 
 \section{Objetivos}
 \label{sec:objetivos}
@@ -122,37 +123,38 @@ cada partido dice en sus distintos canales con lo que sus representantes votan?
 \subsection{Objetivo general}
 \label{sec:objetivo-general}
 
-Diseñar, implementar y validar un sistema reproducible de ciencia de datos que
-integre, bajo una cohorte común de diputados, las fuentes del discurso político y
-las votaciones nominales de la XV legislatura de la Asamblea Nacional francesa
-(2017-2022), caracterice ese discurso en sus dimensiones de tema, argumentos,
-postura y valores, y también en sus emociones si el material audiovisual lo permite,
-con modelos existentes cuya fiabilidad se evalúa por fuente, y permita analizar de
-forma comparable la correspondencia entre lo que los partidos dicen y lo que votan.
+Desarrollar y evaluar una metodología de ciencia de datos que integre las fuentes
+del discurso político y las votaciones nominales de la XV legislatura de la
+Asamblea Nacional francesa \mbox{(2017-2022)}, determine qué modelos existentes pueden
+aplicarse a cada fuente para medir sus temas, argumentos, posturas, valores y, en el
+material audiovisual, emociones, y use esas mediciones para estudiar el discurso y
+el comportamiento de voto de partidos y diputados, así como la correspondencia entre
+ambos.
 
 \subsection{Objetivos específicos}
 \label{sec:objetivos-especificos}
 
-Los objetivos específicos concretan la contribución de ciencia de datos del trabajo:
+Los objetivos específicos concretan esa metodología y el análisis que se apoya en
+ella:
 
 \begin{enumerate}
-  \item Recolectar e integrar las fuentes del estudio (programas electorales,
-  actividad en Twitter, intervenciones en el hemiciclo, leyes, enmiendas,
-  votaciones nominales y material audiovisual) a partir de fuentes públicas en
-  formatos heterogéneos, bajo una cohorte única de diputados con un identificador
-  estable.
-  \item Normalizar los corpus a una unidad común de análisis y clasificarlos
-  temáticamente con la taxonomía MARPOR, validando la clasificación contra la
-  codificación humana y contra un panel externo de expertos.
+  \item Construir una base de datos integrada y reproducible que reúna los
+  programas electorales, las publicaciones en Twitter, las intervenciones en el
+  hemiciclo, las leyes, las enmiendas, las votaciones nominales y el material
+  audiovisual del INA, enlazados a una identidad común de diputado y partido.
+  \item Clasificar temáticamente cada fuente según la taxonomía MARPOR y validar la
+  clasificación contra la codificación humana y contra una referencia de expertos.
   \item Extraer los argumentos del discurso e identificar su postura y sus valores,
-  según la teoría de Schwartz y la MFT, con modelos existentes cuya fiabilidad se
-  evalúe por fuente con conjuntos anotados y con referencias del caso.
-  \item Caracterizar el material audiovisual que entregue el INA y determinar qué
-  modelos de transcripción, atribución de hablante y reconocimiento de emociones
-  pueden aplicarse sobre él.
-  \item Contrastar el discurso, en sus distintas dimensiones, con el voto a nivel de
-  partido, tema y canal, y documentar la reproducibilidad del sistema, sus
-  decisiones de diseño y sus límites.
+  según la teoría de Schwartz y la MFT, y las emociones en el material audiovisual,
+  evaluando por fuente qué modelos existentes son fiables a partir de conjuntos
+  anotados y de referencias del caso.
+  \item Estudiar por separado el discurso y el voto de los partidos: cómo varían sus
+  temas, posturas y valores según el canal, y cómo votan en términos de cohesión
+  interna, alineamientos entre partidos, diferencias por tema y posición de gobierno
+  u oposición.
+  \item Contrastar el discurso con el voto por partido, tema y canal, mediante
+  medidas de correspondencia con estimación de su incertidumbre, para identificar
+  dónde coinciden y dónde se separan.
 \end{enumerate}
 
 La Tabla~\ref{tab:objetivos} vincula cada objetivo específico con su método y con
@@ -169,11 +171,11 @@ su estado al cierre de este avance.
 \toprule
 \textbf{N.\textsuperscript{o}} & \textbf{Objetivo} & \textbf{Método} & \textbf{Estado} \\
 \midrule
-1 & Recolección e integración & Datos abiertos y captura de redes; resolución de entidades sobre una cohorte única de diputados & Terminado (texto y voto); INA pendiente \\
-2 & Normalización y tema & ManifestoBERTa \cite{manifestoberta2024} sobre MARPOR; validación contra el código humano y contra CHES & En curso \\
-3 & Argumentos, postura y valores & Modelos multilingües evaluados en FrenchPolArg \cite{graiff2026frenchpolarg}, CoFE \cite{barriere2022cofe}, X-Stance \cite{vamvas2020xstance} y ValueEval'24 \cite{valueeval24}; validación con el voto, MARPOR y CHES & Pendiente \\
-4 & Material audiovisual & Caracterización del material y prueba de modelos existentes & Pendiente (depende de la entrega) \\
-5 & Discurso frente a voto & Perfiles por partido, tema y canal; contraste con el voto nominal & Pendiente \\
+1 & Base de datos integrada & Datos abiertos y captura de redes; resolución de entidades sobre una cohorte única de diputados & Terminado (texto y voto); INA pendiente \\
+2 & Clasificación temática & ManifestoBERTa \cite{manifestoberta2024} sobre MARPOR; validación contra el código humano y contra CHES & En curso \\
+3 & Argumentos, postura, valores y emociones & Modelos multilingües evaluados en FrenchPolArg \cite{graiff2026frenchpolarg}, CoFE \cite{barriere2022cofe}, X-Stance \cite{vamvas2020xstance} y ValueEval'24 \cite{valueeval24}; validación con el voto, MARPOR y CHES & Pendiente \\
+4 & Discurso y voto por separado & Perfiles por partido y canal; cohesión, alineamientos y diferencias por tema en el voto & Pendiente \\
+5 & Correspondencia entre discurso y voto & Medidas de correspondencia por partido, tema y canal, con remuestreo \emph{bootstrap} & Pendiente \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -181,35 +183,36 @@ su estado al cierre de este avance.
 \section{Alcances}
 \label{sec:alcances}
 
-El estudio abarca la XV legislatura de la Asamblea Nacional francesa (2017-2022) y
-sus fuentes de discurso y de voto, con el análisis situado a nivel de partido y no
-de diputado individual. Las familias políticas se construyen consolidando las
-siglas de grupo. La extrema derecha, cuyos diputados figuran como no inscritos por
-no haber formado grupo propio, se trata como una familia analítica separada de ese
-residuo heterogéneo, de modo que su señal no quede diluida en él. Todas las
-dimensiones se miden en francés, la lengua original de las fuentes, y con modelos
-existentes: la tesis no entrena modelos desde cero ni construye conjuntos de
-evaluación anotados manualmente.
+El estudio abarca la XV legislatura de la Asamblea Nacional francesa \mbox{(2017-2022)} y
+sus fuentes de discurso y de voto, con el análisis situado principalmente a nivel de
+partido, aunque las fuentes permiten descender al diputado cuando el volumen de
+texto lo justifica. Las familias políticas se construyen consolidando las siglas de
+grupo. La extrema derecha, cuyos diputados figuran como no inscritos por no haber
+formado grupo propio, se trata como una familia analítica separada de ese residuo
+heterogéneo, de modo que su señal no quede diluida en él. Todas las dimensiones se
+miden en francés, la lengua original de las fuentes, con modelos existentes cuya
+fiabilidad se evalúa con los recursos anotados disponibles.
 
-El trabajo tiene límites deliberados. La evidencia proviene de un único caso, por
-lo que sus regularidades se describen para ese contexto y su validez en otras
-legislaturas o países no puede darse por supuesta. Los análisis son descriptivos y
-no causales: caracterizan cómo se alinean lo que los partidos dicen y lo que votan,
-sin afirmar que el discurso determine el voto. La aplicación de modelos entrenados
-en otros dominios e idiomas es un supuesto que se somete a evaluación en cada
-fuente y se lee con cautela. Finalmente, el análisis del material audiovisual
-depende de la fecha y de las características de su entrega, por lo que se plantea
-condicionado a esos datos.
+Conviene precisar, además, algunos límites del trabajo. La evidencia proviene de un
+único caso, por lo que sus regularidades se describen para ese contexto y su validez
+en otras legislaturas o países no puede darse por supuesta. Los análisis son
+descriptivos y no causales: caracterizan cómo se expresan y votan los partidos y
+cómo se alinean ambas cosas, sin afirmar que el discurso determine el voto. La
+aplicación de modelos entrenados en otros dominios e idiomas es un supuesto que se
+somete a evaluación en cada fuente y se lee con cautela. Finalmente, el análisis del
+material audiovisual depende de la fecha y de las características de su entrega,
+por lo que se plantea condicionado a esos datos.
 
 \section{Método y estructura del documento}
 \label{sec:estructura}
 
-En cuanto al método, y a grandes rasgos, el sistema recolecta e integra las fuentes
+En cuanto al método, y a grandes rasgos, el trabajo recolecta e integra las fuentes
 bajo la cohorte común y las normaliza a una unidad comparable. Sobre esa unidad
 aplica modelos existentes para el tema, los argumentos, la postura y los valores, y
 evalúa su fiabilidad en cada fuente con los recursos anotados disponibles y con las
-referencias internas del caso. Por último, con las mediciones que resulten fiables,
-contrasta el discurso de cada partido con su voto.
+referencias internas del caso. Con las mediciones que resulten fiables, estudia
+primero el discurso y el voto de los partidos por separado y, luego, la
+correspondencia entre ambos.
 
 Este documento corresponde al avance del manuscrito. El
 capítulo~\ref{cap:marco-teorico} revisa los conceptos y la literatura sobre los que
