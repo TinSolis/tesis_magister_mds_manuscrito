@@ -7,11 +7,11 @@
 
 Esta tesis construye un sistema reproducible que integra, bajo una cohorte común de
 diputados, las arenas del discurso político de la XV legislatura de la Asamblea
-Nacional francesa (2017--2022) --programas electorales, intervenciones en el
-hemiciclo, publicaciones en Twitter y material audiovisual-- junto con las
-votaciones nominales de leyes y enmiendas, y analiza ese discurso en varias
-dimensiones a la vez: de qué habla, qué postura adopta y en nombre de qué valores
-lo hace. El fin es contrastar de forma comparable lo que los partidos \emph{dicen}
+Nacional francesa (2017-2022) y las votaciones nominales de leyes y enmiendas.
+Esas arenas son los programas electorales, las intervenciones en el hemiciclo, las
+publicaciones en Twitter y el material audiovisual. Sobre ellas, el sistema analiza
+el discurso en varias dimensiones a la vez: de qué habla, qué postura adopta y en
+nombre de qué valores lo hace. El fin es contrastar de forma comparable lo que los partidos \emph{dicen}
 en su discurso con lo que sus representantes \emph{votan} en el Parlamento. El
 aporte central es de ciencia de datos: hacer comparable material que, en su forma
 bruta, no lo es, medir sobre él dimensiones que van más allá del tema y validar que
@@ -48,22 +48,22 @@ que el tema, una tarea que es, ante todo, de ciencia de datos.
 Saber de qué habla un partido, en efecto, dice poco sobre lo que sostiene. Dos
 partidos pueden referirse a la seguridad y votar en sentidos opuestos una misma
 ley, o bien justificar un mismo voto en nombre de valores distintos, como la
-protección de los ciudadanos o la defensa de las libertades públicas. Por eso el
-discurso se analiza aquí en varias dimensiones: el tema, según la taxonomía del
-\emph{Manifesto Project} (MARPOR) \cite{marpor2021handbook}; los argumentos y su
-postura frente a lo que se discute; y los valores que se invocan, descritos con dos
-marcos de referencia, la teoría de valores humanos de Schwartz
-\cite{schwartz2012refining} y la \emph{Moral Foundations Theory} (MFT)
-\cite{graham2013mft}. Para cada una de estas dimensiones existen modelos
-publicados, pero fueron entrenados mayoritariamente fuera del discurso político en
-francés, de modo que no basta con aplicarlos: es necesario evaluar en qué fuentes
-funcionan y en cuáles no.
+protección de los ciudadanos o la defensa de las libertades públicas. Por eso, en
+esta tesis el discurso se analiza en varias dimensiones. En primer lugar se mide el
+tema, según la taxonomía del \emph{Manifesto Project} (MARPOR)
+\cite{marpor2021handbook}; en segundo lugar, los argumentos y su postura frente a lo
+que se discute; y, por último, los valores que se invocan, descritos con dos marcos
+de referencia: la teoría de valores humanos de Schwartz \cite{schwartz2012refining}
+y la \emph{Moral Foundations Theory} (MFT) \cite{graham2013mft}. Si bien para cada
+dimensión existen modelos publicados, estos fueron entrenados mayoritariamente fuera
+del discurso político en francés. En consecuencia, no basta con aplicarlos: es
+necesario evaluar en qué fuentes funcionan y en cuáles no.
 
 Esta tesis aborda el problema desde la ciencia de datos aplicada a la ciencia
-política, tomando como caso la XV legislatura de la Asamblea Nacional francesa
-(2017--2022), en el marco del proyecto PAROLES ET ACTES (INA le lab 2026--2027)
-\cite{inalelab2026}, que dará acceso a archivos audiovisuales del Institut national
-de l'audiovisuel (INA). El período ofrece un escenario rico, con una amplia gama de
+política y toma como caso la XV legislatura de la Asamblea Nacional francesa
+(2017-2022). Se enmarca, además, en el proyecto PAROLES ET ACTES (INA le lab
+2026-2027) \cite{inalelab2026}, que dará acceso a archivos audiovisuales del
+Institut national de l'audiovisuel (INA). El período ofrece un escenario rico, con una amplia gama de
 familias políticas y con datos públicos sobre programas, actividad en redes,
 intervenciones en el hemiciclo y votaciones nominales, lo que permite observar a un
 mismo conjunto de diputados a través de varias arenas y a lo largo de una
@@ -100,13 +100,15 @@ una búsqueda por palabras clave en la ACL Anthology, de los 108 trabajos sobre
 detección de valores humanos y los 67 sobre fundamentos morales publicados entre
 2019 y 2026, ninguno menciona el francés en su título o resumen. Por otro, un mismo
 modelo puede rendir bien en un programa, que es un texto cuidado y estructurado, y
-mal en un tuit, que es breve y dependiente del contexto. Como construir conjuntos de
-evaluación propios para cada tarea y fuente excede los recursos del trabajo, la
-validación se apoya en conjuntos ya anotados por otros investigadores, algunos en
-francés, y en referencias internas del caso: la codificación humana de los
-programas, las posiciones de los partidos según el panel de expertos del
+mal en un tuit, que es breve y dependiente del contexto.
+
+Construir conjuntos de evaluación propios para cada tarea y cada fuente excede, sin
+embargo, los recursos de este trabajo. Por tanto, la validación se apoya en
+conjuntos ya anotados por otros investigadores, algunos de ellos en francés, y en
+referencias internas del caso. Entre estas últimas se cuentan la codificación humana
+de los programas, las posiciones de los partidos según el panel de expertos del
 \emph{Chapel Hill Expert Survey} (CHES) \cite{jolly2022ches} y el propio voto
-nominal.
+nominal, que indica de forma directa si un diputado apoyó o rechazó una ley.
 
 Sobre esa base es posible formular la pregunta central que articula el trabajo,
 que tiene una parte metodológica y otra sustantiva: ¿qué modelos existentes
@@ -123,10 +125,10 @@ cada partido dice en sus distintos canales con lo que sus representantes votan?
 Diseñar, implementar y validar un sistema reproducible de ciencia de datos que
 integre, bajo una cohorte común de diputados, las fuentes del discurso político y
 las votaciones nominales de la XV legislatura de la Asamblea Nacional francesa
-(2017--2022), caracterice ese discurso en sus dimensiones de tema, argumentos,
-postura y valores --y, si el material lo permite, emociones-- con modelos existentes
-cuya fiabilidad se evalúa por fuente, y permita analizar de forma comparable la
-correspondencia entre lo que los partidos dicen y lo que votan.
+(2017-2022), caracterice ese discurso en sus dimensiones de tema, argumentos,
+postura y valores, y también en sus emociones si el material audiovisual lo permite,
+con modelos existentes cuya fiabilidad se evalúa por fuente, y permita analizar de
+forma comparable la correspondencia entre lo que los partidos dicen y lo que votan.
 
 \subsection{Objetivos específicos}
 \label{sec:objetivos-especificos}
@@ -179,10 +181,10 @@ su estado al cierre de este avance.
 \section{Alcances}
 \label{sec:alcances}
 
-El estudio abarca la XV legislatura de la Asamblea Nacional francesa (2017--2022) y
+El estudio abarca la XV legislatura de la Asamblea Nacional francesa (2017-2022) y
 sus fuentes de discurso y de voto, con el análisis situado a nivel de partido y no
 de diputado individual. Las familias políticas se construyen consolidando las
-siglas de grupo, y la extrema derecha, cuyos diputados figuran como no inscritos por
+siglas de grupo. La extrema derecha, cuyos diputados figuran como no inscritos por
 no haber formado grupo propio, se trata como una familia analítica separada de ese
 residuo heterogéneo, de modo que su señal no quede diluida en él. Todas las
 dimensiones se miden en francés, la lengua original de las fuentes, y con modelos
@@ -204,10 +206,10 @@ condicionado a esos datos.
 
 En cuanto al método, y a grandes rasgos, el sistema recolecta e integra las fuentes
 bajo la cohorte común y las normaliza a una unidad comparable. Sobre esa unidad
-aplica modelos existentes para el tema, los argumentos, la postura y los valores,
+aplica modelos existentes para el tema, los argumentos, la postura y los valores, y
 evalúa su fiabilidad en cada fuente con los recursos anotados disponibles y con las
-referencias internas del caso, y con las mediciones que resulten fiables contrasta
-el discurso de cada partido con su voto.
+referencias internas del caso. Por último, con las mediciones que resulten fiables,
+contrasta el discurso de cada partido con su voto.
 
 Este documento corresponde al avance del manuscrito. El
 capítulo~\ref{cap:marco-teorico} revisa los conceptos y la literatura sobre los que
