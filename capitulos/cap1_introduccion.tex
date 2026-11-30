@@ -71,6 +71,19 @@ partido es más coherente, sino medir de forma comparable y reproducible cómo s
 expresan los partidos en sus distintos canales, cómo votan y cómo se relacionan
 ambas cosas.
 
+La relevancia del trabajo es doble. Para la comunidad científica, aporta una
+evaluación sistemática de qué modelos de lenguaje funcionan sobre discurso político
+en francés, un idioma y un dominio con muy pocos recursos, junto con una base de
+datos y un \emph{pipeline} reproducibles que pueden extenderse a otras legislaturas.
+Para la ciudadanía y las organizaciones que siguen la actividad parlamentaria, ofrece
+una forma de describir a gran escala qué dicen los partidos, cómo votan y dónde ambas
+cosas se separan. La escala del material lo exige: solo en esta legislatura hay 668
+diputados, del orden de 950.000 intervenciones en el hemiciclo, unos 244.000 tuits
+atribuidos a diputados y cerca de 300.000 votos individuales sobre enmiendas, un
+volumen que no puede analizarse manualmente. Por su foco en integrar fuentes
+heterogéneas, medirlas con modelos de lenguaje y validar esas mediciones, la tesis
+se sitúa en la línea de Ciencia de Datos Aplicada del programa.
+
 \section{Descripción del problema}
 \label{sec:problema}
 
@@ -174,8 +187,8 @@ su estado al cierre de este avance.
 1 & Base de datos integrada & Datos abiertos y captura de redes; resolución de entidades sobre una cohorte única de diputados & Terminado (texto y voto); INA pendiente \\
 2 & Clasificación temática & ManifestoBERTa \cite{manifestoberta2024} sobre MARPOR; validación contra el código humano y contra CHES & En curso \\
 3 & Argumentos, postura, valores y emociones & Modelos multilingües evaluados en FrenchPolArg \cite{graiff2026frenchpolarg}, CoFE \cite{barriere2022cofe}, X-Stance \cite{vamvas2020xstance} y ValueEval'24 \cite{valueeval24}; validación con el voto, MARPOR y CHES & Pendiente \\
-4 & Discurso y voto por separado & Perfiles por partido y canal; cohesión, alineamientos y diferencias por tema en el voto & Pendiente \\
-5 & Correspondencia entre discurso y voto & Medidas de correspondencia por partido, tema y canal, con remuestreo \emph{bootstrap} & Pendiente \\
+4 & Análisis del discurso y del voto & Estudiar los perfiles por partido y canal, y la cohesión, los alineamientos y las diferencias por tema en el voto & Pendiente \\
+5 & Correspondencia entre discurso y voto & Entender las alineaciones y discrepancias entre lo que los partidos dicen y lo que votan, por partido, tema y canal & Pendiente \\
 \bottomrule
 \end{tabularx}
 \end{table}

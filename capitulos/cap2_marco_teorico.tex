@@ -1,20 +1,435 @@
 \chapter{Marco teórico y revisión de la literatura}
 \label{cap:marco-teorico}
 
+% Responde a ¿cómo? y ¿con qué herramientas?: define los conceptos clave y revisa
+% los modelos disponibles para cada dimensión del discurso.
+
+Este capítulo define los conceptos y revisa las herramientas sobre los que se apoya
+la tesis, siguiendo una lógica deductiva que va de las nociones generales a los
+instrumentos concretos. Primero se precisa la relación entre discurso político y
+voto, que es la pregunta de fondo del trabajo. Luego se presentan las dimensiones
+con que se caracterizará el discurso, cada una con su base conceptual y con el
+estado del arte de su medición automática: el tema, mediante la taxonomía MARPOR;
+los argumentos y su postura; los valores, según la teoría de Schwartz y la
+\emph{Moral Foundations Theory}; y las emociones en el material audiovisual. A
+continuación se discute cómo evaluar modelos que se aplican fuera de los datos con
+que fueron entrenados y, por último, se revisan los trabajos relacionados. Aquí no
+se presentan resultados del caso estudiado.
+
 \section{Discurso político, agenda y voto parlamentario}
 \label{sec:discurso-voto}
+
+El estudio del comportamiento partidario distingue de manera habitual entre lo que
+un partido \emph{dice} y lo que \emph{hace}. Lo primero remite a su discurso
+público, es decir, a los temas que decide poner en primer plano y a las posiciones
+que defiende en su programa, en los medios o en el debate parlamentario. Lo segundo
+remite a las decisiones que sus representantes toman cuando votan textos concretos.
+Ambos planos son observables, pero no son equivalentes, y su contraste es una
+pregunta clásica de la ciencia política.
+
+Un concepto útil para describir el discurso es el de \textbf{saliencia}, o
+prominencia temática, entendida como la importancia relativa que un actor otorga a
+cada tema. La literatura sobre competencia partidaria sostiene que los partidos
+compiten menos tomando posiciones opuestas sobre los mismos asuntos y más
+enfatizando aquellos temas en los que se sienten fuertes. Esa agenda, además, no se
+expresa igual en todas partes: un mismo partido se dirige a audiencias distintas en
+su programa, en las redes y en el hemiciclo, y adapta a cada canal tanto el registro
+como la selección de temas \cite{ivanusch2024channels}. Comparar a un partido
+consigo mismo a través de canales se vuelve, entonces, una pregunta con contenido
+propio.
+
+El tema, sin embargo, no agota el discurso. La ciencia política comparada ha
+mostrado que la competencia europea no se ordena solo por el eje económico, sino
+también por una segunda dimensión que opone valores libertarios, alternativos y
+cosmopolitas a posiciones tradicionales, autoritarias y nacionalistas, conocida
+como dimensión GAL-TAN \cite{hooghe2002galtan}. Esa dimensión es, en esencia, una
+dimensión de valores. Para entender a un partido importa, por tanto, no solo de qué
+habla, sino también qué postura adopta y en nombre de qué la justifica, y esas son
+las dimensiones que desarrollan las secciones siguientes.
+
+Del lado del voto, en los sistemas parlamentarios cada representante emite
+formalmente su propio voto, pero el resultado rara vez es la suma de decisiones
+individuales independientes. Los grupos exhiben una fuerte \textbf{disciplina de
+bloque}, sostenida por incentivos organizativos y políticos y no por una norma
+institucional \cite{sieberer2006partyunity}, y la unidad observada responde a
+principales en competencia, como el partido, el electorado y el gobierno
+\cite{carey2007competing}. Esta característica tiene dos consecuencias para la
+tesis. Por un lado, el voto ofrece una referencia pública y directa de la postura
+de cada diputado; por otro, esa postura suele coincidir con la de su grupo, de modo
+que el voto describe tanto la cohesión interna de los partidos como los
+alineamientos entre ellos.
 
 \section{Clasificación temática del texto político}
 \label{sec:clasificacion-tematica}
 
+Para comparar el contenido político de fuentes tan distintas como un programa, un
+tuit o una intervención parlamentaria se necesita un espacio de categorías común.
+Esta tesis adopta el esquema del \emph{Manifesto Project} (MARPOR)
+\cite{marpor2021handbook}, un estándar consolidado de la ciencia política
+comparada con el que se han codificado manualmente programas electorales de
+numerosos países durante décadas. Su unidad de análisis es la \textbf{cuasi-frase},
+un fragmento que expresa una única idea política, a la que se asigna una categoría
+temática. El esquema organiza el contenido en \textbf{56 categorías} agrupadas en
+\textbf{siete dominios}, como resume la Tabla~\ref{tab:marpor-dominios}; el dominio
+se obtiene del primer dígito del código, lo que permite una lectura fina por
+categoría y otra más robusta por dominio.
+
+\begin{table}[H]
+\centering
+\caption{Los siete dominios de la taxonomía MARPOR, con una categoría ilustrativa
+por dominio \cite{marpor2021handbook}.}
+\label{tab:marpor-dominios}
+\small
+\begin{tabularx}{\textwidth}{@{}l l Y@{}}
+\toprule
+\textbf{Dominio} & \textbf{Nombre del dominio} & \textbf{Categoría de ejemplo} \\
+\midrule
+1 & Relaciones exteriores & Internacionalismo \\
+2 & Libertad y democracia & Libertad y derechos humanos \\
+3 & Sistema político & Autoridad política \\
+4 & Economía & Economía de libre mercado \\
+5 & Bienestar y calidad de vida & Expansión del Estado de bienestar \\
+6 & Tejido social & Ley y orden \\
+7 & Grupos sociales & Grupos laborales \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Tres propiedades hacen de MARPOR un espacio idóneo para este trabajo. Es
+\emph{independiente de la fuente}, porque las mismas categorías se aplican por
+igual a distintos tipos de texto; es \emph{citable y externamente validable}, ya
+que sus estimaciones pueden contrastarse contra codificaciones humanas y encuestas
+de expertos; y admite una \emph{lectura tanto temática como posicional}. Esta última
+propiedad importa para la tesis, porque varias categorías del esquema son pares con
+dirección explícita, como la expansión y la limitación del Estado de bienestar. De
+esas categorías se deriva además el índice izquierda-derecha RILE
+\cite{laver1992party}, que se reserva para validar la clasificación. La referencia
+externa de esa validación es el \emph{Chapel Hill Expert Survey} (CHES), en su
+edición de 2019 \cite{jolly2022ches, ches2019data}, que ubica a los partidos tanto en
+el eje izquierda-derecha como en la escala GAL-TAN.
+
+Codificar manualmente todas las fuentes sería inviable por su volumen, de modo que
+la asignación de temas debe automatizarse. Existen para ello dos enfoques. El
+primero, el modelado de tópicos no supervisado, está representado por BERTopic
+\cite{grootendorst2022bertopic}, que representa cada documento con
+\emph{embeddings} de oraciones \cite{reimers2019sentencebert}, reduce su
+dimensionalidad con UMAP \cite{mcinnes2018umap}, los agrupa con HDBSCAN
+\cite{mcinnes2017hdbscan} y describe cada grupo con sus términos más
+característicos. Su ventaja es que deja emerger los temas del propio texto; su
+limitación, que los tópicos se descubren en cada corpus por separado. En
+consecuencia, no constituyen un espacio común entre fuentes, no tienen una
+correspondencia directa con un marco teórico y su reproducibilidad es solo parcial.
+
+Para comparar partidos y canales, y para validar las mediciones contra una
+referencia humana, se necesita en cambio una taxonomía definida de antemano. El
+segundo enfoque responde a esa necesidad. ManifestoBERTa \cite{manifestoberta2024},
+publicado por el propio \emph{Manifesto Project}, clasifica cuasi-frases en las 56
+categorías del esquema. Está construido sobre XLM-RoBERTa-large
+\cite{conneau2020xlmr}, un modelo multilingüe preentrenado en un centenar de
+idiomas, y fue ajustado con cuasi-frases codificadas en decenas de lenguas, lo que
+permite aplicarlo al francés sin traducción intermedia. Se prefiere también frente
+a los modelos de lenguaje generativos de gran escala (LLM), porque estos exigirían
+diseñar instrucciones para 56 categorías, son costosos y de reproducibilidad frágil
+y, sobre todo, no se contrastan de forma directa contra la codificación humana. La
+Tabla~\ref{tab:clasificacion} resume esta comparación.
+
+\begin{table}[H]
+\centering
+\caption{Comparación de los dos enfoques de clasificación temática considerados.}
+\label{tab:clasificacion}
+\small
+\begin{tabularx}{\textwidth}{@{}l Y Y@{}}
+\toprule
+ & \textbf{BERTopic (no supervisado)} & \textbf{ManifestoBERTa (supervisado)} \\
+\midrule
+Categorías & Emergentes de cada corpus & Fijas y teóricas (MARPOR) \\
+Comparabilidad entre fuentes & Baja & Alta (espacio común) \\
+Validación contra código humano & No directa & Directa en los programas \\
+Rol en la tesis & Exploración del corpus & Dimensión temática \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
 \section{Extracción de argumentos y detección de postura}
 \label{sec:argumentos-postura}
+
+Saber de qué habla un texto no indica qué sostiene ni con qué razones. Dos tareas del
+procesamiento de lenguaje natural abordan esa cuestión. La \textbf{minería de
+argumentos} identifica la estructura argumentativa de un texto: sus
+\emph{componentes}, típicamente las afirmaciones y las premisas que las respaldan, y
+las \emph{relaciones} de apoyo o de ataque entre ellos
+\cite{lawrence2019argument}. Los primeros recursos provinieron de dominios
+controlados, como los ensayos persuasivos \cite{stab2017parsing}, y la tarea se
+extendió luego al debate político, por ejemplo con la anotación de cincuenta años de
+debates presidenciales en Estados Unidos \cite{haddadan2019yes}.
+
+El discurso parlamentario sigue subrepresentado en estos recursos, y más aún fuera
+del inglés. El antecedente más cercano para el francés es FrenchPolArg
+\cite{graiff2026frenchpolarg}, un corpus de debates presidenciales televisados entre
+1974 y 2022 en el que se anotaron afirmaciones y premisas en 1.509 oraciones. Al
+transferir modelos entrenados con los debates estadounidenses, el mejor modelo
+multilingüe alcanzó un F1 macro de $0{,}50$, y la mezcla de datos de ambos países,
+uno de $0{,}585$. Como reconstruir la estructura argumentativa completa es costoso,
+la tesis adopta una formulación más simple: el argumento se representa por la
+\textbf{oración argumentativa}, sin reconstruir las relaciones entre oraciones, que
+es también la unidad de la detección de valores más reciente \cite{kiesel2024touche}.
+
+La \textbf{detección de postura}, por su parte, determina si el autor de un texto
+está a favor, en contra o en una posición neutral frente a un objetivo dado, como
+una ley o una propuesta \cite{kucuk2020stance}. A diferencia del análisis de
+sentimiento, la postura siempre se define respecto de un objetivo, que puede no
+aparecer en el texto, y la tarea se popularizó con tuits anotados frente a objetivos
+predefinidos \cite{mohammad2016semeval}. Para el dominio político y multilingüe
+existen recursos directamente pertinentes. X-Stance \cite{vamvas2020xstance} reúne
+más de 67.000 comentarios de candidatos suizos frente a más de 150 preguntas
+políticas, en alemán, francés e italiano. CoFE \cite{barriere2022cofe} contiene
+comentarios frente a propuestas de una plataforma europea de participación en 26
+idiomas, con más de 7.000 pares etiquetados por sus autores y 1.206 comentarios
+anotados manualmente en seis idiomas, entre ellos el francés. Debating Europe
+\cite{barriere2022debating}, finalmente, mostró que preentrenar sobre un conjunto
+multilingüe mejora la clasificación en otro de distinto idioma, tema y objetivo.
+
+En el ámbito parlamentario, el voto ofrece una fuente natural de etiquetas. En el
+Parlamento británico, el voto de cada diputado se ha usado como etiqueta de la
+postura de su discurso sobre la moción debatida, y se ha mostrado que esas etiquetas
+reflejan de cerca la postura que perciben lectores humanos
+\cite{abercrombie2018aye}. Sobre esa base se construyó ParlVote
+\cite{abercrombie2020parlvote}, con 34.010 discursos de la Cámara de los Comunes
+etiquetados por el voto de su autor. Esta tesis aprovecha la misma idea para validar
+la postura detectada en el hemiciclo francés, con la salvedad ya señalada: como la
+disciplina de bloque es fuerte, la postura que el voto confirma suele ser también la
+del grupo.
 
 \section{Valores en el discurso: Moral Foundations Theory y teoría de Schwartz}
 \label{sec:valores}
 
+Los argumentos rara vez se sostienen solo en hechos: suelen apelar, de forma
+explícita o implícita, a lo que el hablante considera deseable o correcto. Dos
+marcos teóricos permiten nombrar y ordenar esas apelaciones. La teoría de Schwartz
+describe las metas que las personas consideran deseables, mientras que la
+\emph{Moral Foundations Theory} (MFT) describe las intuiciones con que juzgan lo que está
+bien y lo que está mal. Ambos se han llevado al procesamiento de lenguaje natural,
+aunque con recursos muy distintos, como se expone a continuación.
+
+\subsection{La teoría de valores humanos de Schwartz}
+\label{sec:schwartz}
+
+Schwartz define los valores como metas deseables y transituacionales que guían la
+vida de las personas \cite{schwartz1992universals}. Su formulación original
+identificó diez valores básicos, presentes en culturas muy distintas, y propuso que
+se organizan en una \textbf{estructura circular}: los valores adyacentes expresan
+motivaciones compatibles y los opuestos, motivaciones en conflicto. Ese círculo se
+resume en dos ejes. El primero opone la \emph{apertura al cambio} a la
+\emph{conservación}; el segundo, la \emph{autopromoción} a la
+\emph{autotrascendencia}. La teoría refinada \cite{schwartz2012refining}
+subdividió varios de esos valores hasta llegar a 19, manteniendo la estructura
+circular, y es la versión que adoptan los conjuntos de datos más recientes. La
+Tabla~\ref{tab:schwartz} los presenta agrupados.
+
+\begin{table}[H]
+\centering
+\caption{Los 19 valores de la teoría refinada de Schwartz
+\cite{schwartz2012refining}, agrupados en sus cuatro valores de orden superior,
+con su nombre original en inglés entre paréntesis.}
+\label{tab:schwartz}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}l Y@{}}
+\toprule
+\textbf{Orden superior} & \textbf{Valores} \\
+\midrule
+Apertura al cambio & Autodirección de pensamiento (\emph{self-direction: thought}), autodirección de acción (\emph{self-direction: action}), estimulación (\emph{stimulation}), hedonismo (\emph{hedonism}) \\
+Autopromoción & Logro (\emph{achievement}), poder de dominio (\emph{power: dominance}), poder sobre recursos (\emph{power: resources}), imagen pública (\emph{face}) \\
+Conservación & Seguridad personal (\emph{security: personal}), seguridad social (\emph{security: societal}), tradición (\emph{tradition}), conformidad con las reglas (\emph{conformity: rules}), conformidad interpersonal (\emph{conformity: interpersonal}), humildad (\emph{humility}) \\
+Autotrascendencia & Benevolencia como cuidado (\emph{benevolence: caring}), benevolencia como confiabilidad (\emph{benevolence: dependability}), universalismo como preocupación (\emph{universalism: concern}), universalismo como protección de la naturaleza (\emph{universalism: nature}), universalismo como tolerancia (\emph{universalism: tolerance}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La detección automática de estos valores se formuló como tarea al identificar los
+valores humanos detrás de un argumento \cite{kiesel2022values}, con una taxonomía de
+54 valores y 5.270 argumentos anotados de cuatro contextos culturales. La tarea se
+consolidó en la competencia SemEval-2023 \cite{kiesel2023semeval}, sobre un conjunto
+de 9.324 argumentos de seis fuentes, entre ellas debates políticos
+\cite{mirzakhmedova2024touche23}. El avance más pertinente para esta tesis es la
+edición de 2024, ValueEval'24 \cite{kiesel2024touche, valueeval24}, que trabaja
+sobre oraciones dentro de textos largos, adopta los 19 valores de la teoría refinada
+e indica si cada valor se presenta como alcanzado o como amenazado. Sus datos
+provienen del proyecto ValuesML \cite{scharfbillig2026valuesml}: 74.231 oraciones
+de noticias y de \textbf{programas electorales} en nueve idiomas, entre ellos el
+francés, con 4.650 oraciones, de las cuales solo el $30{,}4$\,\% refiere a algún
+valor. Hasta donde se pudo establecer, es el único recurso anotado con valores de
+Schwartz sobre texto político en francés.
+
+Los resultados de esa competencia muestran que la tarea es difícil. El mejor
+sistema \cite{legkas2024hierocles}, basado en XLM-RoBERTa-xl y con las oraciones
+previas como contexto, alcanzó un F1 macro de $0{,}39$ sobre los 19 valores, frente a
+$0{,}24$ del modelo de referencia basado en BERT. Los dos mejores sistemas usaron
+modelos multilingües sobre los textos originales, y los valores menos frecuentes
+fueron los peor detectados \cite{kiesel2024touche}. Estudios posteriores sobre textos
+políticos concluyen que ni más contexto ni modelos más grandes garantizan mejoras, y
+que incorporar conocimiento explícito sobre los valores ayuda de forma más
+consistente \cite{yeste2026context}. Por último, un trabajo reciente midió valores
+de Schwartz con LLM en 8.270 discursos del Congreso de Estados Unidos y validó la
+medición por su estabilidad, su consistencia interna y su capacidad de recuperar la
+estructura circular de la teoría; los valores medidos predijeron, además, el partido
+y la ideología estimada a partir del voto \cite{zhang2026llmvalues}.
+
+\subsection{La Moral Foundations Theory}
+\label{sec:mft}
+
+La MFT sostiene que el juicio moral descansa sobre un conjunto reducido de
+intuiciones, cada una con un polo de virtud y otro de vicio \cite{graham2013mft}: el
+\emph{cuidado} frente al daño, la \emph{justicia} frente al engaño, la
+\emph{lealtad} frente a la traición, la \emph{autoridad} frente a la subversión y la
+\emph{pureza} frente a la degradación. Los dos primeros fundamentos se denominan
+individualizantes, porque protegen a los individuos, y los tres últimos vinculantes,
+porque protegen la cohesión del grupo. Su relevancia política proviene de un
+hallazgo central: la izquierda apoya sus juicios sobre todo en el cuidado y la
+justicia, mientras que la derecha recurre de forma más pareja a los cinco
+fundamentos \cite{graham2009liberals}.
+
+En el procesamiento de lenguaje natural, la medición de la MFT comenzó con
+diccionarios y avanzó hacia clasificadores entrenados con textos anotados. El
+recurso más reciente es el \emph{Moral Foundations Reddit Corpus}
+\cite{trager2026mfrc}, con 16.123 comentarios en inglés anotados por al menos tres
+personas cada uno. Para el discurso parlamentario existe además MFiP
+\cite{rehbein2025mfip}, un corpus de debates del Parlamento alemán, y se ha estudiado
+cómo el contenido moral de los argumentos se relaciona con su calidad y su postura
+\cite{kobbe2020exploring}. Sin embargo, \textbf{no existe un conjunto anotado con
+fundamentos morales sobre texto político en francés}. Hay una versión del
+diccionario de fundamentos morales traducida y validada al francés y aplicada a
+programas electorales \cite{husson2024broadening}, pero al comparar medidas basadas
+en diccionarios con la anotación de expertos sobre programas alemanes, ninguna
+reprodujo las tendencias observadas por los codificadores humanos
+\cite{rehbein2025reckoning}.
+
+Fuera del inglés, la evidencia apunta en la misma dirección: la traducción
+automática y los diccionarios locales resultan insuficientes, mientras que los
+modelos multilingües y los LLM muestran un desempeño más confiable, aunque todavía
+requieren validación \cite{cheng2026beyond}. De ahí que, en esta tesis, la MFT se
+mida con modelos multilingües y LLM, y el diccionario francés se use solo como línea
+de base. Como no hay datos anotados en francés para evaluarla directamente, su
+validez se estima de forma indirecta, apoyándose en la relación entre ambas teorías.
+
+\subsection{Relación entre valores y fundamentos morales}
+\label{sec:valores-relacion}
+
+Schwartz y la MFT describen fenómenos distintos, pero relacionados. Al contrastar
+ambos instrumentos sobre las mismas personas se encontró que los fundamentos
+individualizantes se asocian con la autotrascendencia, en particular con el
+universalismo y la benevolencia, y que los vinculantes se asocian con la
+conservación, es decir, con la tradición, la conformidad y la seguridad
+\cite{graham2011mapping}. Esa correspondencia es la que justifica medir ambas
+teorías y no una sola: si los dos detectores captan señal real, sus resultados
+deberían converger, y esa convergencia es en sí misma una evidencia de validez
+cuando no se dispone de anotación en el idioma del caso.
+
 \section{Análisis audiovisual y reconocimiento de emociones}
 \label{sec:audiovisual}
 
+El discurso político no se transmite solo por lo que se dice, sino también por cómo
+se dice. El tono de voz, el ritmo o la expresión facial transmiten emociones que la
+transcripción no captura, y su reconocimiento automático es un área consolidada del
+cómputo afectivo. Su aplicación al debate político ha comenzado a explorarse: la
+competencia MM-ArgFallacy2025, por ejemplo, evaluó la detección de falacias en
+debates presidenciales estadounidenses a partir del texto, del audio y de su
+combinación \cite{mancini2025mmargfallacy}, y trabajos recientes muestran que
+incorporar información del habla a un modelo de lenguaje puede mejorar tareas en las
+que el audio se consideraba poco útil \cite{calbucura2026speech}.
+
+En esta tesis, el alcance de esta dimensión depende de las características del
+material que entregue el INA: el tipo de programa, la calidad del audio y del video,
+la cantidad de hablantes y la presencia de diputados de la cohorte. Por eso, el
+primer paso será caracterizar ese material y, según sus características, determinar
+qué modelos de transcripción, atribución de hablante y reconocimiento de emociones
+pueden aplicarse. Las transcripciones, en todo caso, podrán incorporarse como un
+canal más de texto sobre el que se midan las dimensiones anteriores.
+
 \section{Evaluación de modelos y transferencia de dominio, idioma y modalidad}
 \label{sec:evaluacion-modelos}
+
+Todos los modelos revisados se aplicarán fuera de las condiciones en que fueron
+entrenados, en tres sentidos. Hay una transferencia de \textbf{dominio}, porque un
+modelo entrenado con programas o con comentarios en línea se aplica a tuits y a
+intervenciones parlamentarias; de \textbf{idioma}, porque buena parte de los
+recursos está en inglés; y de \textbf{modalidad}, cuando el texto proviene de
+transcripciones del audiovisual. La literatura muestra que estas transferencias son
+posibles, pero no gratuitas. Los clasificadores de valores morales, por ejemplo,
+pueden generalizar a dominios nuevos, aunque con riesgo de perder parte de lo
+aprendido \cite{liscio2022cross}, y en el caso de los tuits se ha mostrado que
+combinar un modelo multilingüe con datos traducidos automáticamente mejora el
+análisis en francés y en otros idiomas con pocos datos anotados
+\cite{barriere2020improving}.
+
+Por eso, la medición debe validarse en cada aplicación antes de interpretarse
+\cite{grimmer2013text}. A partir de lo revisado en este capítulo, la tesis combina
+cuatro tipos de evidencia. La primera es el desempeño de cada modelo sobre los
+conjuntos anotados disponibles, como FrenchPolArg, CoFE, X-Stance y la parte francesa
+de ValueEval'24. La segunda es la convergencia con la codificación humana de los
+programas: por ejemplo, las cuasi-frases que los codificadores de MARPOR asignaron a
+ley y orden deberían expresar con más frecuencia valores de seguridad. La tercera es
+la convergencia con referencias externas e internas del caso, como la escala GAL-TAN
+de CHES a nivel de partido y el voto nominal para la postura. La cuarta es la
+coherencia interna de las mediciones, como la estructura circular de Schwartz o la
+convergencia entre Schwartz y la MFT. Ninguna de estas evidencias reemplaza por sí
+sola una anotación manual, pero en conjunto permiten juzgar qué mediciones son
+fiables y comparar cuánto se degradan entre fuentes.
+
+\section{Trabajos relacionados}
+\label{sec:trabajos-relacionados}
+
+La relación entre lo que los partidos dicen y lo que hacen se ha estudiado desde
+líneas que rara vez se cruzan. La ciencia política ha caracterizado la oferta
+programática con la codificación de manifiestos y el comportamiento legislativo con
+el estudio de la disciplina de bloque. Más recientemente, se ha comparado la agenda
+de los partidos entre canales \cite{ivanusch2024channels}, se ha mostrado que los
+partidos moralizan su discurso sobre la inmigración cuando el tema se polariza
+\cite{simonsen2025moralize} y se ha usado la retórica moral de los eurodiputados en
+Twitter para modelar su voto \cite{szep2023moral}. Para la Asamblea Nacional
+francesa, el proyecto Legibot anotó con apoyo de LLM 407.126 oraciones de la XVII
+legislatura en dimensiones como el tono, la emoción y la estructura argumentativa
+\cite{langlais2025legibot}. La Tabla~\ref{tab:trabajos} resume estos antecedentes.
+
+\begin{table}[H]
+\centering
+\caption{Trabajos relacionados según las dimensiones que miden, el caso que
+estudian y su relación con el voto.}
+\label{tab:trabajos}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}l Y Y Y@{}}
+\toprule
+\textbf{Trabajo} & \textbf{Dimensiones} & \textbf{Caso y fuentes} & \textbf{Relación con el voto} \\
+\midrule
+\cite{ivanusch2024channels} & Tema (saliencia) & Varios canales de comunicación partidaria & No \\
+\cite{abercrombie2020parlvote} & Postura & Reino Unido; debates & El voto como etiqueta \\
+\cite{simonsen2025moralize} & Moral (diccionarios) & Ocho democracias; debates sobre inmigración & No \\
+\cite{szep2023moral} & MFT & Parlamento Europeo; Twitter & Modela el voto \\
+\cite{zhang2026llmvalues} & Schwartz & Estados Unidos; discursos del Congreso & Predice la ideología medida por el voto \\
+\cite{langlais2025legibot} & Tono, emoción, argumentación & Francia, XVII legislatura; hemiciclo & No \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Para dimensionar la brecha en el procesamiento de lenguaje natural, se realizó una
+búsqueda en la ACL Anthology, el repositorio de las principales conferencias del
+área, mediante su biblioteca de acceso programático \cite{acl_anthology_py}. Se
+buscaron palabras clave en el título y el resumen de los trabajos publicados entre
+2019 y 2026, excluyendo los que tratan la alineación de valores en los propios LLM.
+De los 1.242 trabajos encontrados, 108 tratan la detección de valores humanos y 67
+los fundamentos morales, y ninguno de ellos menciona el francés o Francia en su
+título o resumen. De los 163 que tratan la postura en textos políticos, solo uno lo
+hace, y se refiere a comunidades en Twitter durante la elección presidencial de
+2022.
+
+En síntesis, existen modelos y recursos para cada dimensión por separado, varios de
+ellos multilingües y algunos con datos en francés. Sin embargo, ningún trabajo
+identificado combina tema, postura y valores sobre el discurso político francés en
+sus distintos canales, evalúa cómo se degradan los modelos entre esas fuentes y
+relaciona el resultado con el voto nominal. Esa intersección es la que esta tesis
+busca ocupar: su aporte no es un modelo nuevo, sino una metodología replicable para
+integrar fuentes heterogéneas, evaluar modelos existentes y usar las mediciones
+fiables para estudiar el discurso y el voto de los partidos.
