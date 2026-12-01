@@ -52,9 +52,8 @@ Material audiovisual (INA) & por definir & pendiente & Discurso en medios, a la 
 
 Todas las fuentes remiten, en última instancia, a personas concretas, y sin una
 identidad común quedarían como corpus inconexos. La cohorte se construye a partir
-de la identidad parlamentaria de los datos abiertos de la Asamblea Nacional
-\cite{an_opendata_xv} y de las cuentas de Twitter del proyecto
-\emph{twitter-parlementaires} de Regards Citoyens \cite{regardscitoyens_twitter}.
+de la identidad parlamentaria de los datos abiertos de la Asamblea Nacional\footnote{\url{https://data.assemblee-nationale.fr/}} y de las cuentas de Twitter del proyecto
+\emph{twitter-parlementaires} de Regards Citoyens\footnote{\url{https://github.com/regardscitoyens/twitter-parlementaires}}.
 Cada diputado recibe un identificador estable, que reaparece en los votos nominales
 y en las intervenciones. La cohorte reúne a los \textbf{668} diputados cuyo mandato
 solapa la legislatura, incluidos los reemplazos, de los cuales \textbf{587}
@@ -67,8 +66,7 @@ descansan en pocas voces.
 \label{sec:manifiestos}
 
 Los programas representan el discurso de campaña de las elecciones legislativas de
-2017. Se obtienen del \emph{Manifesto Project}, edición \texttt{MPDS2025a}
-\cite{marpor_mpds2025a}, que entrega los textos segmentados en cuasi-frases y
+2017. Se obtienen del \emph{Manifesto Project}, edición \texttt{MPDS2025a}\footnote{\url{https://manifesto-project.wzb.eu/datasets}}, que entrega los textos segmentados en cuasi-frases y
 codificados manualmente con una categoría MARPOR. El corpus reúne \textbf{3.801}
 cuasi-frases de 10 partidos y es el único con una codificación temática humana, lo
 que lo convierte en la base de la validación. Su enlace con la cohorte es
@@ -82,8 +80,7 @@ son muy breves (39 y 79 cuasi-frases), y los de LR y UDI son idénticos, porque 
 
 Twitter es el canal de comunicación pública en redes de los diputados. Los tuits no
 se recolectan con la API oficial, sino capturando el tráfico que recibe el
-navegador al recorrer cada perfil con la extensión Zeeschuimer
-\cite{peeters2022zeeschuimer}. Se capturaron 533 de las 587 cuentas identificadas,
+navegador al recorrer cada perfil con la extensión Zeeschuimer\footnote{\url{https://github.com/digitalmethodsinitiative/zeeschuimer}}. Se capturaron 533 de las 587 cuentas identificadas,
 con \textbf{244.244} publicaciones atribuidas a diputados de la cohorte; tras
 limpiar el texto y conservar los tuits de al menos diez palabras, el corpus
 analizable reúne 222.644. Dos limitaciones deben hacerse explícitas. Como la
@@ -96,8 +93,7 @@ capturar una misma cuenta en varias sesiones.
 \label{sec:hemiciclo}
 
 Las intervenciones recogen el debate en sesión registrado en el acta íntegra de la
-Asamblea, a partir de la exportación de Regards Citoyens en NosDéputés.fr
-\cite{regardscitoyens_nosdeputes}. La unidad es la \emph{intervención}, es decir,
+Asamblea, a partir de la exportación de Regards Citoyens en NosDéputés.fr\footnote{\url{https://www.nosdeputes.fr/}}. La unidad es la \emph{intervención}, es decir,
 un turno de palabra. De las \textbf{949.718} intervenciones de la legislatura,
 661.690 se atribuyen a 646 diputados de la cohorte; el resto corresponde sobre todo
 a ministros y a la presidencia de la sesión. Tras retener las atribuidas, con al
@@ -109,10 +105,10 @@ intervención y una ley debe aproximarse por la sección del acta y la fecha.
 \label{sec:votos}
 
 Las votaciones nominales (\emph{scrutins}) provienen de los datos abiertos de la
-Asamblea \cite{an_opendata_xv}, que registran la posición de cada diputado: a
+Asamblea, que registran la posición de cada diputado: a
 favor, en contra o abstención. En las leyes se identifican \textbf{373} votaciones
 de adopción, de 212 expedientes, cuyo texto promulgado se recupera de Légifrance
-mediante su API \cite{legifrance_piste}; al retener las 335 votaciones con texto de
+mediante su API PISTE\footnote{\url{https://piste.gouv.fr/}}; al retener las 335 votaciones con texto de
 confianza alta, se obtienen 23.267 párrafos. En las enmiendas, la fuente de grano
 más fino, se identifican \textbf{3.126} votaciones con \textbf{297.574} votos
 individuales, de las que 2.575 entran al análisis. El texto de cada enmienda
@@ -142,10 +138,10 @@ un mismo valor; lo que los distingue es la postura.
 \label{sec:ina}
 
 El material audiovisual proviene del Institut national de l'audiovisuel (INA),
-mediante el proyecto PAROLES ET ACTES \cite{inalelab2026}. Según la convocatoria
+mediante el proyecto PAROLES ET ACTES\footnote{\url{https://inalelab.hypotheses.org/10701}}. Según la convocatoria
 del programa, los datos disponibles incluyen transcripciones automáticas de
 noticieros de televisión y radio desde 2011, herramientas de análisis de rostro y
-de voz y un archivo de tuits de 2014 a 2023 \cite{inalelab_convocatoria}, que podría
+de voz y un archivo de tuits de 2014 a 2023\footnote{\url{https://inalelab.hypotheses.org/10344}}, que podría
 además complementar la captura propia de Twitter. La entrega está prevista para
 fines de 2026. Como su contenido exacto se conocerá al recibirla, el primer paso
 será caracterizar el material según el tipo de programa, la calidad del audio y del
