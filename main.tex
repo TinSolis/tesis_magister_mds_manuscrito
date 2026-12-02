@@ -75,7 +75,63 @@ partidos o una afirmación sobre causas.
 
 % Última página preliminar, antes de la introducción (requisito Biblioteca).
 \chapter*{Declaración de uso de inteligencia artificial}
-% Por redactar.
+
+En la elaboración de este avance de tesis se utilizaron herramientas de inteligencia
+artificial generativa como apoyo en la revisión de la literatura, el trabajo con los
+datos y la redacción del documento. El planteamiento del problema, la definición del
+alcance y de los objetivos, las decisiones metodológicas, los textos de partida y la
+verificación de todas las cifras y afirmaciones son de mi autoría. Todo el contenido
+asistido por inteligencia artificial fue revisado y validado por mí, y asumo plena
+responsabilidad académica sobre el trabajo presentado.
+
+\textbf{Herramientas utilizadas.} Trabajé en el entorno de desarrollo Cursor, que
+integra modelos de lenguaje directamente sobre los archivos del proyecto y del
+manuscrito. Los modelos que utilicé fueron Claude Opus 5.5 (Anthropic), GPT-5.6 Sol
+(OpenAI) y Composer 2.5 (Anysphere). Preferí trabajar dentro del editor porque me
+permitía entregar como contexto mis propios datos, \emph{scripts} y documentos, y
+contrastar cada sugerencia con su fuente antes de incorporarla.
+
+\textbf{Etapas y propósito.}
+\begin{itemize}
+  \item \emph{Revisión de la literatura:} las usé como apoyo para leer y sintetizar
+  los trabajos que seleccioné, y para adaptar a los temas de la tesis el
+  \emph{script} de búsqueda en la ACL Anthology que me compartió mi profesor guía.
+  \item \emph{Trabajo con los datos:} las usé como apoyo para depurar el código y
+  para comprobar las cifras de los corpus contra los datos procesados.
+  \item \emph{Redacción:} las usé para terminar de escribir las secciones a partir de
+  mis textos anteriores y de los esquemas de cada capítulo que definí, dejando así
+  listos los textos, y para revisar la ortografía, la coherencia y el uso de
+  conectores.
+\end{itemize}
+
+\textbf{Metodología de uso y verificación.} Usé estas herramientas mediante tareas
+acotadas, con instrucciones en las que yo fijaba el criterio, el alcance y las
+fuentes. Ninguna cifra se dio por buena sin comprobarla contra los datos o los
+\emph{scripts} del proyecto, y las referencias las contrasté con el texto original
+de cada trabajo o con su registro en la ACL Anthology. Revisé y corregí cada sección
+hasta que reflejara mi enfoque y mi forma de escribir, y descarté las sugerencias
+que no se ajustaban a lo que buscaba.
+
+\textbf{Ejemplos representativos de \emph{prompts}.} Las instrucciones que mejor
+funcionaron fueron las acotadas, en las que entregaba como contexto mis propios
+textos y fuentes, por ejemplo:
+\begin{itemize}
+  \item ``Ayúdame a entender mejor el \emph{overview} de ValueEval'24, que está
+  enfocado en la detección de valores de Schwartz a nivel de oración, para
+  relacionarlo con el uso que quiero darle como conjunto de evaluación en francés.
+  Resume cómo se construyeron los datos, qué métricas usan y qué limitaciones
+  reportan''.
+  \item ``Revisa la ortografía, la coherencia y el uso de conectores en las secciones
+  1.1 y 1.2 que escribí, sin cambiar el contenido ni las cifras. Señálame cada
+  problema con la oración original y una propuesta de corrección, sin editarlo
+  directamente''.
+  \item ``Adapta el \emph{script} de mi profesor guía para buscar en la ACL Anthology
+  los trabajos publicados entre 2019 y 2026 sobre valores humanos, fundamentos
+  morales y postura en textos políticos. Genérame una tabla con título, año, enlace
+  y si mencionan el francés''.
+\end{itemize}
+En cambio, cuando una respuesta no se ajustaba a lo que buscaba o se alejaba de mis
+fuentes, la descartaba y reformulaba la instrucción con un alcance más preciso.
 
 \mainmatter
 
